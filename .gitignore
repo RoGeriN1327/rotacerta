@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Fora do repositório: banner, PDF de checkpoint e os códigos que os geram
+banner/
+*.pdf
+docs/*
+!docs/*.md
+testes/fig_resultados.py
+
+# Saída local do benchmark (os resultados oficiais ficam em testes/resultados.json)
+testes/resultados_execucao.json
