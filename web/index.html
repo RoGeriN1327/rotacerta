@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RotaCerta</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="marca">
+    <h1>Rota<span>Certa</span></h1>
+    <p>Agente inteligente baseado em objetivos · A* + problema do caixeiro-viajante</p>
+  </div>
+  <ol id="ciclo" title="Ciclo do agente">
+    <li data-f="percepcao">Percepção</li>
+    <li data-f="planejamento">Planejamento</li>
+    <li data-f="acao">Ação</li>
+  </ol>
+</header>
+
+<nav id="barra">
+  <div class="grupo" id="modos">
+    <button data-modo="deposito" title="Atalho: D"><span class="ic dep">D</span> Depósito</button>
+    <button data-modo="entrega" title="Atalho: E"><span class="ic ent">1</span> Entregas</button>
+    <button data-modo="bloqueio" title="Atalho: B"><span class="ic blq">✕</span> Bloquear rua</button>
+  </div>
+  <div class="grupo">
+    <button id="aleatorio" title="Atalho: R">Cenário aleatório</button>
+    <button id="limpar" title="Atalho: L">Limpar</button>
+    <button id="planejar" title="Atalho: Espaço">Planejar</button>
+    <label class="chk"><input type="checkbox" id="auto" checked> Replanejar automaticamente</label>
+  </div>
+  <div class="grupo">
+    <button id="simular" title="Atalho: S">▶ Iniciar entrega</button>
+    <button id="passos" title="Atalho: O">Ver o 2-opt melhorando</button>
+    <label class="chk"><input type="checkbox" id="verAstar"> Mostrar busca do A*</label>
+  </div>
+  <div class="grupo" id="vistas">
+    <button data-vista="lado">Lado a lado</button>
+    <button data-vista="uma">Uma por vez</button>
+  </div>
+</nav>
+
+<div id="info">
+  <p id="dica"></p>
+  <ul id="legenda">
+    <li><span class="ic dep">D</span> Depósito</li>
+    <li><span class="ic ent">1</span> Entrega e ordem de visita</li>
+    <li><span class="sw blq"></span> Rua bloqueada</li>
+    <li><span class="sw qua"></span> Quarteirão</li>
+  </ul>
+</div>
+
+<div id="abas">
+  <button data-e="vizinho">Vizinho mais próximo</button>
+  <button data-e="2opt">Otimização 2-opt</button>
+  <button data-e="exaustiva">Busca exaustiva</button>
+</div>
+
+<main id="mapas">
+  <section class="painel" data-e="vizinho"><h2>Vizinho mais próximo</h2><p class="sub">vai sempre para a entrega mais perto</p><canvas></canvas><p class="resumo"></p></section>
+  <section class="painel" data-e="2opt"><h2>Otimização 2-opt</h2><p class="sub">melhora a rota trocando 2 trechos por vez</p><canvas></canvas><p class="resumo"></p></section>
+  <section class="painel" data-e="exaustiva"><h2>Busca exaustiva (ótima)</h2><p class="sub">testa todas as ordens possíveis</p><canvas></canvas><p class="resumo"></p></section>
+</main>
+
+<section id="rodape">
+  <table id="tabela">
+    <thead><tr><th>Estratégia</th><th>Distância</th><th>Tempo</th><th>Acima da ótima</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div id="lateral">
+    <div id="avisos"></div>
+    <p id="custo"></p>
+    <ul id="log"></ul>
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
